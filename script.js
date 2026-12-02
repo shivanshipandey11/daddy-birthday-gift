@@ -502,10 +502,6 @@ const LETTER_SECTIONS = [
   {
     id: 'letter-p2-el',
     text: "I'm so lucky to have you as my dad, and I cherish every memory we've made together. Here's to you, your dreams, and many more wonderful years ahead."
-  },
-  {
-    id: 'letter-closing-el',
-    text: "Happy birthday, Papa. Love u, world bestest papa! 🫶🏻🎂❤️"
   }
 ];
 
