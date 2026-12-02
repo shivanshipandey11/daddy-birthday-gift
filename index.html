@@ -232,6 +232,14 @@
       <div class="mystery-prompt-wrap">
         <h2 class="mystery-title">Tap on the mystery box</h2>
         <p class="mystery-subtitle">to unlock your gifts!</p>
+        <div class="extra-surprises">
+          <button class="extra-surprise-btn ribbon-trigger" type="button" onclick="openPhotoRibbonPage()">
+            <span aria-hidden="true">🎀</span> Open our photo ribbon
+          </button>
+          <button class="extra-surprise-btn bouquet-trigger" type="button" onclick="openBouquetPage()">
+            <span aria-hidden="true">💐</span> A bouquet for Papa
+          </button>
+        </div>
       </div>
 
     </div>
@@ -950,6 +958,93 @@
       </div>
     </div>
   </div>
+
+  <section id="photo-ribbon-page" class="photo-ribbon-page" role="dialog" aria-modal="true" aria-labelledby="photo-ribbon-title" aria-hidden="true">
+    <header class="ribbon-page-header">
+      <button class="ribbon-page-back" type="button" onclick="closePhotoRibbonPage()">← Back to gifts</button>
+      <div>
+        <p class="ribbon-eyebrow">A ribbon of our favourite moments</p>
+        <h1 id="photo-ribbon-title">Our Family Memories</h1>
+      </div>
+      <button class="ribbon-page-close" type="button" onclick="closePhotoRibbonPage()" aria-label="Close photo page">×</button>
+    </header>
+    <div class="ribbon-photo-grid">
+      <button class="ribbon-photo-card" type="button" data-story="selfie" onclick="openPhotoMemory(this)"><img src="assets/family-selfie.jpeg" alt="Papa and daughter taking a selfie"><span>Selfie with Papa ❤️</span></button>
+      <button class="ribbon-photo-card" type="button" data-story="birthday-cake" onclick="openPhotoMemory(this)"><img src="assets/family-birthday-cake.jpeg" alt="Family celebrating around Papa's birthday cake"><span>Birthday Celebration 🎂</span></button>
+      <button class="ribbon-photo-card" type="button" data-story="birthday-moment" onclick="openPhotoMemory(this)"><img src="assets/family-birthday-moment.jpeg" alt="A happy family birthday moment"><span>Making Birthday Memories ✨</span></button>
+      <button class="ribbon-photo-card" type="button" data-story="cake-moment" onclick="openPhotoMemory(this)"><img src="assets/family-cake-moment.jpeg" alt="Papa sharing birthday cake with family"><span>A Sweet Birthday Moment 🍰</span></button>
+      <button class="ribbon-photo-card" type="button" data-story="birthday-group" onclick="openPhotoMemory(this)"><img src="assets/family-birthday-group.jpeg" alt="Family gathered around the birthday cake"><span>Together for Your Day ❤️</span></button>
+      <button class="ribbon-photo-card" type="button" data-story="family-four" onclick="openPhotoMemory(this)"><img src="assets/family-four.jpeg" alt="Papa, Mama, daughter and brother together"><span>All of Us, Together 💖</span></button>
+      <button class="ribbon-photo-card" type="button" data-story="papa-portrait" onclick="openPhotoMemory(this)"><img src="assets/papa-portrait.jpeg" alt="Papa smiling in a traditional outfit"><span>Our Wonderful Papa ❤️</span></button>
+      <button class="ribbon-photo-card" type="button" data-story="papa-daughter" onclick="openPhotoMemory(this)"><img src="assets/papa-and-daughter.jpeg" alt="Papa and daughter sharing a happy moment"><span>Best Dad, Best Memories ❤️</span></button>
+      <button class="ribbon-photo-card" type="button" data-story="family-outing" onclick="openPhotoMemory(this)"><img src="assets/memory6.jpeg" alt="Papa and daughter on a family outing"><span>My Best Papa ❤️</span></button>
+      <button class="ribbon-photo-card" type="button" data-story="parents-outing" onclick="openPhotoMemory(this)"><img src="assets/memory7.jpeg" alt="Papa and Mama together on a family outing"><span>My Favourite People 💕</span></button>
+    </div>
+    <footer class="ribbon-page-footer">
+      <p>Every picture holds a little piece of home.</p>
+      <button class="extra-surprise-btn bouquet-trigger" type="button" onclick="openBouquetPage(true)">Continue to Papa's bouquet 💐</button>
+    </footer>
+    <div id="photo-memory-overlay" class="photo-memory-overlay" role="dialog" aria-modal="true" aria-labelledby="photo-memory-title" aria-hidden="true" onclick="handlePhotoMemoryOverlayClick(event)">
+      <div class="photo-memory-card">
+        <button class="photo-memory-close" type="button" onclick="closePhotoMemory()" aria-label="Close memory">×</button>
+        <img id="photo-memory-image" class="photo-memory-image" src="" alt="">
+        <div class="photo-memory-copy">
+          <p class="memory-eyebrow">A little family memory</p>
+          <h2 id="photo-memory-title"></h2>
+          <ul id="photo-memory-notes"></ul>
+          <button class="memory-back-btn" type="button" onclick="closePhotoMemory()">Back to all photos</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bouquet-page" class="bouquet-page" role="dialog" aria-modal="true" aria-labelledby="bouquet-title" aria-hidden="true">
+    <button class="bouquet-page-back" type="button" onclick="closeBouquetPage()">← <span id="bouquet-back-label">Back to gifts</span></button>
+    <div class="bouquet-card">
+      <p class="bouquet-eyebrow">Just for you, Papa</p>
+      <h1 id="bouquet-title">A Bouquet of Love</h1>
+      <svg class="bouquet-art" viewBox="0 0 360 360" role="img" aria-label="A colourful bouquet of flowers wrapped with a ribbon">
+        <defs>
+          <linearGradient id="bouquet-wrap" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f8c5d5"/>
+            <stop offset="1" stop-color="#d77ca5"/>
+          </linearGradient>
+          <linearGradient id="bouquet-ribbon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8f4e9e"/>
+            <stop offset="1" stop-color="#5a347f"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="#43844f" stroke-width="6" stroke-linecap="round">
+          <path d="M178 235 Q120 170 92 105"/><path d="M180 235 Q140 150 148 72"/>
+          <path d="M182 235 Q190 145 207 82"/><path d="M185 235 Q238 160 270 112"/>
+          <path d="M183 235 Q95 190 58 160"/><path d="M185 235 Q270 190 305 165"/>
+        </g>
+        <g fill="#4d9a5d">
+          <ellipse cx="123" cy="174" rx="20" ry="9" transform="rotate(35 123 174)"/>
+          <ellipse cx="151" cy="158" rx="20" ry="9" transform="rotate(-35 151 158)"/>
+          <ellipse cx="229" cy="169" rx="20" ry="9" transform="rotate(-35 229 169)"/>
+          <ellipse cx="250" cy="149" rx="20" ry="9" transform="rotate(35 250 149)"/>
+          <ellipse cx="112" cy="193" rx="20" ry="9" transform="rotate(-20 112 193)"/>
+          <ellipse cx="258" cy="196" rx="20" ry="9" transform="rotate(20 258 196)"/>
+        </g>
+        <g>
+          <g transform="translate(92 105)" fill="#f06491"><ellipse cy="-15" rx="10" ry="18"/><ellipse cy="-15" rx="10" ry="18" transform="rotate(60)"/><ellipse cy="-15" rx="10" ry="18" transform="rotate(120)"/><ellipse cy="-15" rx="10" ry="18" transform="rotate(180)"/><ellipse cy="-15" rx="10" ry="18" transform="rotate(240)"/><ellipse cy="-15" rx="10" ry="18" transform="rotate(300)"/><circle r="9" fill="#ffd45c"/></g>
+          <g transform="translate(148 72)" fill="#f7ad3d"><ellipse cy="-14" rx="9" ry="17"/><ellipse cy="-14" rx="9" ry="17" transform="rotate(60)"/><ellipse cy="-14" rx="9" ry="17" transform="rotate(120)"/><ellipse cy="-14" rx="9" ry="17" transform="rotate(180)"/><ellipse cy="-14" rx="9" ry="17" transform="rotate(240)"/><ellipse cy="-14" rx="9" ry="17" transform="rotate(300)"/><circle r="8" fill="#8d5b35"/></g>
+          <g transform="translate(207 82)" fill="#bc7bd0"><ellipse cy="-15" rx="10" ry="18"/><ellipse cy="-15" rx="10" ry="18" transform="rotate(60)"/><ellipse cy="-15" rx="10" ry="18" transform="rotate(120)"/><ellipse cy="-15" rx="10" ry="18" transform="rotate(180)"/><ellipse cy="-15" rx="10" ry="18" transform="rotate(240)"/><ellipse cy="-15" rx="10" ry="18" transform="rotate(300)"/><circle r="8" fill="#ffd45c"/></g>
+          <g transform="translate(270 112)" fill="#eb6688"><ellipse cy="-14" rx="9" ry="17"/><ellipse cy="-14" rx="9" ry="17" transform="rotate(60)"/><ellipse cy="-14" rx="9" ry="17" transform="rotate(120)"/><ellipse cy="-14" rx="9" ry="17" transform="rotate(180)"/><ellipse cy="-14" rx="9" ry="17" transform="rotate(240)"/><ellipse cy="-14" rx="9" ry="17" transform="rotate(300)"/><circle r="8" fill="#ffe17a"/></g>
+          <g transform="translate(58 160)" fill="#f7ad3d"><ellipse cy="-13" rx="8" ry="16"/><ellipse cy="-13" rx="8" ry="16" transform="rotate(60)"/><ellipse cy="-13" rx="8" ry="16" transform="rotate(120)"/><ellipse cy="-13" rx="8" ry="16" transform="rotate(180)"/><ellipse cy="-13" rx="8" ry="16" transform="rotate(240)"/><ellipse cy="-13" rx="8" ry="16" transform="rotate(300)"/><circle r="7" fill="#8d5b35"/></g>
+          <g transform="translate(305 165)" fill="#bc7bd0"><ellipse cy="-13" rx="8" ry="16"/><ellipse cy="-13" rx="8" ry="16" transform="rotate(60)"/><ellipse cy="-13" rx="8" ry="16" transform="rotate(120)"/><ellipse cy="-13" rx="8" ry="16" transform="rotate(180)"/><ellipse cy="-13" rx="8" ry="16" transform="rotate(240)"/><ellipse cy="-13" rx="8" ry="16" transform="rotate(300)"/><circle r="7" fill="#ffe17a"/></g>
+        </g>
+        <path d="M98 202 Q180 222 262 202 L224 328 Q180 352 136 328Z" fill="url(#bouquet-wrap)" stroke="#bb6d92" stroke-width="3"/>
+        <path d="M98 202 Q180 228 262 202 L250 242 Q180 258 110 242Z" fill="#ffe3ec" opacity=".8"/>
+        <path d="M180 235 C151 210 124 220 134 242 C143 260 163 249 180 239 C197 249 217 260 226 242 C236 220 209 210 180 235Z" fill="url(#bouquet-ribbon)"/>
+        <circle cx="180" cy="238" r="8" fill="#f7d66c"/>
+        <path d="M176 245 Q159 281 146 293 M184 245 Q201 281 214 293" fill="none" stroke="#8f4e9e" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+      <p class="bouquet-message">Thank you for filling our lives with love, laughter, and warmth. We love you so much, Papa! ❤️</p>
+      <button class="bouquet-finish-btn" type="button" onclick="closeBouquetPage()">Back to your gifts</button>
+    </div>
+  </section>
 
   <!-- Stage Curtains (Full Screen Top-to-Bottom Red Velvet) -->
   <div id="curtain-left"><div class="fabric"></div></div>

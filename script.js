@@ -489,6 +489,168 @@ function closeGiftModal() {
   }
 }
 
+/* ─── PHOTO RIBBON AND BOUQUET SURPRISE PAGES ─── */
+let bouquetReturnsToRibbon = false;
+
+function setSurprisePageOpen(pageId, isOpen) {
+  const page = document.getElementById(pageId);
+  if (!page) return;
+  page.classList.toggle('is-open', isOpen);
+  page.setAttribute('aria-hidden', String(!isOpen));
+}
+
+function openPhotoRibbonPage() {
+  setSurprisePageOpen('photo-ribbon-page', true);
+  launchConfetti();
+}
+
+function closePhotoRibbonPage() {
+  setSurprisePageOpen('photo-ribbon-page', false);
+}
+
+function openBouquetPage(fromRibbon = false) {
+  bouquetReturnsToRibbon = fromRibbon;
+  if (fromRibbon) closePhotoRibbonPage();
+  const backLabel = document.getElementById('bouquet-back-label');
+  if (backLabel) backLabel.textContent = fromRibbon ? 'Back to photos' : 'Back to gifts';
+  setSurprisePageOpen('bouquet-page', true);
+  launchConfetti();
+}
+
+function closeBouquetPage() {
+  setSurprisePageOpen('bouquet-page', false);
+  if (bouquetReturnsToRibbon) {
+    bouquetReturnsToRibbon = false;
+    setSurprisePageOpen('photo-ribbon-page', true);
+  }
+}
+
+const PHOTO_MEMORY_STORIES = {
+  selfie: {
+    title: 'Little moments with Papa',
+    messages: [
+      'I love these little moments when we are simply together, smiling and being ourselves.',
+      'Papa, every selfie with you brings back the whole day and makes me smile again.',
+      'No matter where we go, being beside you makes an ordinary outing feel special.'
+    ]
+  },
+  'birthday-cake': {
+    title: 'A birthday full of love',
+    messages: [
+      'Seeing everyone gathered around your cake reminds me how much joy you bring to our family.',
+      'Your birthday is a celebration of all the love and care you give us every day.',
+      'I hope we get to make many more sweet memories together, one cake at a time.'
+    ]
+  },
+  'birthday-moment': {
+    title: 'Our happy birthday moments',
+    messages: [
+      'The best celebrations are the ones where all of us are close, laughing and sharing the moment.',
+      'I love how one special day brings our whole family together.',
+      'These happy pictures let me relive the fun whenever I miss everyone.'
+    ]
+  },
+  'cake-moment': {
+    title: 'A little cake and a lot of love',
+    messages: [
+      'You always make sure everyone gets a taste and feels included.',
+      'A little cake, a lot of laughter, and all of us together make the sweetest memory.',
+      'Thank you for making family moments feel so warm and easy.'
+    ]
+  },
+  'birthday-group': {
+    title: 'Together is our favourite place',
+    messages: [
+      'Every family photo feels like a little piece of home we can visit again.',
+      'I feel lucky to have all these familiar faces, kind hearts, and shared laughs around me.',
+      'Papa, your love is one of the things that keeps bringing us together.'
+    ]
+  },
+  'family-four': {
+    title: 'The story that makes everyone smile',
+    messages: [
+      'When you and Mama are upset, I ask how your wedding happened; soon you are both smiling and all the anger is gone.',
+      'Your love story is one of my favourite family stories. I could listen to it again and again.',
+      "Hearing how your life together began reminds me where our family's love began too."
+    ]
+  },
+  'papa-portrait': {
+    title: 'My favourite talks with Papa',
+    messages: [
+      'Papa, I can talk with you for hours; your stories and advice always stay with me.',
+      'Whether we talk about little everyday things or big dreams, I treasure our time together.',
+      'Thank you for listening, making me laugh, and always helping me feel understood.'
+    ]
+  },
+  'papa-daughter': {
+    title: 'A moment just for us',
+    messages: [
+      'I love our conversations, both the serious ones and the silly ones.',
+      'Being beside you makes even a quiet moment feel special.',
+      'Your kindness and guidance are things I will carry with me wherever I go.'
+    ]
+  },
+  'family-outing': {
+    title: 'Every outing becomes a memory',
+    messages: [
+      'Exploring somewhere new is always more fun when you are by my side.',
+      'I love looking back at our photos and remembering all the little things we did that day.',
+      'Thank you for turning ordinary trips into lovely family adventures.'
+    ]
+  },
+  'parents-outing': {
+    title: 'The love that built our family',
+    messages: [
+      'Seeing you and Mama smiling together always makes me happy.',
+      'Your care for each other has taught me so much about love, patience, and staying close.',
+      'I hope we keep making beautiful memories together as a family for many years.'
+    ]
+  }
+};
+
+let lastOpenedPhotoButton = null;
+
+function openPhotoMemory(button) {
+  const story = PHOTO_MEMORY_STORIES[button.dataset.story];
+  const photo = button.querySelector('img');
+  if (!story || !photo) {
+    console.error('Could not open photo memory: the card is missing its story or image.');
+    return;
+  }
+
+  lastOpenedPhotoButton = button;
+  const image = document.getElementById('photo-memory-image');
+  const title = document.getElementById('photo-memory-title');
+  const notes = document.getElementById('photo-memory-notes');
+  if (!image || !title || !notes) {
+    console.error('Could not open photo memory: the detail page is incomplete.');
+    return;
+  }
+
+  image.src = photo.getAttribute('src');
+  image.alt = photo.alt;
+  title.textContent = story.title;
+  notes.replaceChildren(...story.messages.map(message => {
+    const note = document.createElement('li');
+    note.textContent = message;
+    return note;
+  }));
+  setSurprisePageOpen('photo-memory-overlay', true);
+  document.querySelector('#photo-memory-overlay .photo-memory-close')?.focus();
+}
+
+function closePhotoMemory() {
+  setSurprisePageOpen('photo-memory-overlay', false);
+  if (lastOpenedPhotoButton) {
+    lastOpenedPhotoButton.focus();
+    lastOpenedPhotoButton = null;
+  }
+}
+
+function handlePhotoMemoryOverlayClick(event) {
+  if (event.target.id === 'photo-memory-overlay') closePhotoMemory();
+}
+
 /* ─── SPECIAL BOX 3: LOVE & BIRTHDAY LETTER (TYPEWRITER ANIMATION) ─── */
 const LETTER_SECTIONS = [
   {
@@ -632,6 +794,24 @@ function handleLetterOverlayClick(e) {
 
 // Physical Keyboard Listener
 window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const bouquetPage = document.getElementById('bouquet-page');
+    const photoMemoryOverlay = document.getElementById('photo-memory-overlay');
+    const photoRibbonPage = document.getElementById('photo-ribbon-page');
+    if (bouquetPage && bouquetPage.classList.contains('is-open')) {
+      closeBouquetPage();
+      return;
+    }
+    if (photoMemoryOverlay && photoMemoryOverlay.classList.contains('is-open')) {
+      closePhotoMemory();
+      return;
+    }
+    if (photoRibbonPage && photoRibbonPage.classList.contains('is-open')) {
+      closePhotoRibbonPage();
+      return;
+    }
+  }
+
   const letterModal = document.getElementById('letter-modal');
   if (letterModal && !letterModal.classList.contains('hidden')) {
     if (e.key === 'Escape') {
